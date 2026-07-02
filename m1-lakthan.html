@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เฉลยใบงานประวัติศาสตร์ ม.1 | ประเภทและลักษณะของหลักฐานทางประวัติศาสตร์ไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#0b1f3a; --navy-800:#122a4d; --navy-700:#1a3660; --navy-600:#234477;
+    --gold-500:#c9a227; --gold-400:#d9b84a; --gold-100:#f6ecd2;
+    --cream:#faf6ec; --ink:#1c2430; --muted:#5b6472;
+    --card-border:#e3d9bd; --shadow: 0 4px 18px rgba(11,31,58,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:'Sarabun', sans-serif; background:var(--cream); color:var(--ink); line-height:1.7;}
+  a{color:inherit;}
+
+  header{
+    background:linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    color:#fff; padding:2.4rem 1.5rem 2rem; text-align:center; position:relative; overflow:hidden;
+  }
+  header::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 15% 20%, rgba(201,162,39,0.18), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(201,162,39,0.14), transparent 45%);
+    pointer-events:none;
+  }
+  .header-inner{position:relative; max-width:900px; margin:0 auto;}
+  .eyebrow{letter-spacing:.12em; font-size:.85rem; color:var(--gold-400); text-transform:uppercase; font-weight:600; margin-bottom:.6rem;}
+  h1{font-size:clamp(1.4rem, 3vw, 2.1rem); margin:0 0 .5rem; font-weight:700;}
+  .subtitle{color:#d7dcea; font-size:1rem; margin:0;}
+  .meta-line{margin-top:1rem; font-size:.85rem; color:var(--gold-100); opacity:.85;}
+  .cross-link{margin-top:1rem;}
+  .cross-link a{
+    display:inline-block; font-size:.82rem; color:#fff; background:rgba(255,255,255,0.12);
+    border:1px solid var(--gold-500); padding:.35rem .9rem; border-radius:999px; text-decoration:none;
+  }
+
+  nav{position:sticky; top:0; z-index:50; background:rgba(11,31,58,0.97); backdrop-filter:blur(6px); border-bottom:2px solid var(--gold-500);}
+  .nav-inner{max-width:1050px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; padding:.6rem .8rem;}
+  nav a{text-decoration:none; color:#e7ecf7; font-size:.86rem; font-weight:500; padding:.5rem .8rem; border-radius:999px; transition:background .2s, color .2s; white-space:nowrap;}
+  nav a:hover, nav a.active{background:var(--gold-500); color:var(--navy-900);}
+
+  main{max-width:900px; margin:0 auto; padding:2.5rem 1.2rem 4rem;}
+  .notice{background:#fff8e6; border:1px solid var(--gold-500); border-radius:10px; padding:1rem 1.2rem; font-size:.92rem; color:#5a4a12; margin-bottom:2.5rem;}
+  .notice strong{color:#8a6d00;}
+  .notice ul{margin:.5rem 0 0; padding-left:1.2rem;}
+  .notice li{margin-bottom:.3rem;}
+
+  section.block{margin-bottom:3.2rem; scroll-margin-top:70px;}
+  .blk-header{display:flex; align-items:center; gap:.9rem; margin-bottom:1.4rem; padding-bottom:.8rem; border-bottom:3px solid var(--gold-500);}
+  .blk-badge{flex:0 0 auto; width:52px; height:52px; border-radius:50%; background:var(--navy-800); color:var(--gold-400); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; border:2px solid var(--gold-500); text-align:center;}
+  .blk-header h2{margin:0; font-size:1.2rem; color:var(--navy-900);}
+  .blk-header p{margin:.15rem 0 0; color:var(--muted); font-size:.88rem;}
+
+  .qa-card{background:#fff; border:1px solid var(--card-border); border-left:5px solid var(--navy-700); border-radius:10px; padding:1.1rem 1.3rem; margin-bottom:1rem; box-shadow:var(--shadow);}
+  .qa-card .q{font-weight:600; color:var(--navy-900); margin:0 0 .5rem;}
+  .qa-card .q .qnum{display:inline-block; background:var(--gold-500); color:var(--navy-900); font-weight:700; font-size:.8rem; border-radius:6px; padding:.1rem .5rem; margin-right:.5rem;}
+  .qa-card .a{margin:0; color:var(--ink); border-left:3px solid var(--gold-400); padding-left:.8rem;}
+  .qa-card .a-label{font-size:.78rem; font-weight:700; color:var(--gold-500); text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:.25rem;}
+  .qa-card .note{font-size:.82rem; color:var(--muted); font-style:italic; margin-top:.5rem;}
+
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:10px; box-shadow:var(--shadow); margin-bottom:1rem;}
+  table.data-table{width:100%; min-width:480px; border-collapse:collapse; background:#fff; font-size:.92rem;}
+  table.data-table th{background:var(--navy-800); color:#fff; text-align:left; padding:.75rem .9rem;}
+  table.data-table td{padding:.7rem .9rem; border-bottom:1px solid var(--card-border);}
+  table.data-table tr:last-child td{border-bottom:none;}
+  table.data-table tr:nth-child(even){background:#fbf7ea;}
+  table.data-table td.center, table.data-table th.center{text-align:center;}
+  .check{display:inline-block; width:22px; height:22px; line-height:20px; border-radius:5px; border:2px solid var(--navy-600); color:var(--navy-900); font-weight:700;}
+  .check.on{background:var(--gold-500); border-color:var(--gold-500); color:var(--navy-900);}
+  .check.off{background:#fff;}
+  .ans-pill{display:inline-block; background:var(--gold-500); color:var(--navy-900); font-weight:700; padding:.15rem .6rem; border-radius:999px; font-size:.85rem; white-space:nowrap;}
+  .flag-pill{display:inline-block; background:#fff3cd; color:#8a6d00; font-weight:700; padding:.1rem .5rem; border-radius:6px; font-size:.78rem;}
+
+  footer{background:var(--navy-900); color:#c9d0e0; text-align:center; padding:1.8rem 1rem; font-size:.85rem;}
+  footer .gold{color:var(--gold-400); font-weight:600;}
+  footer a{color:var(--gold-400);}
+
+  #backToTop{position:fixed; right:1.2rem; bottom:1.2rem; width:44px; height:44px; border-radius:50%; background:var(--gold-500); color:var(--navy-900); border:none; font-size:1.1rem; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.25); display:none; align-items:center; justify-content:center;}
+  #backToTop.show{display:flex;}
+
+  @media (max-width:600px){
+    .blk-badge{width:44px; height:44px; font-size:.85rem;}
+    .blk-header h2{font-size:1.05rem;}
+    nav a{font-size:.8rem; padding:.4rem .65rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม</div>
+    <h1>เฉลยใบงานประวัติศาสตร์ ชั้นมัธยมศึกษาปีที่ 1</h1>
+    <p class="subtitle">หน่วย "วิธีการทางประวัติศาสตร์" เรื่อง ประเภทและลักษณะของหลักฐานทางประวัติศาสตร์ไทย</p>
+    <div class="meta-line">ชุดการเรียนรู้ + ใบงานเสริม + ใบงานที่ 13</div>
+    <div class="cross-link"><a href="index.html">↔ ไปหน้าเฉลย ม.2 (พัฒนาการอยุธยา)</a></div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#think">คำถามชวนคิด</a>
+    <a href="#act1">กิจกรรมที่ 1</a>
+    <a href="#act2">กิจกรรมที่ 2</a>
+    <a href="#act3">กิจกรรมที่ 3</a>
+    <a href="#act4">กิจกรรมที่ 4</a>
+    <a href="#summary">ใบงานสรุปท้าย</a>
+    <a href="#extra">ใบงานเสริม</a>
+    <a href="#ws13">ใบงานที่ 13</a>
+  </div>
+</nav>
+
+<main>
+
+  <div class="notice">
+    <strong>คำชี้แจง :</strong> เอกสารนี้เป็นเฉลยประกอบชุดการเรียนรู้และใบงานประวัติศาสตร์ ม.1 เรื่องหลักฐานทางประวัติศาสตร์ไทย จัดทำขึ้นเพื่อใช้ตรวจทานคำตอบของนักเรียน โปรดพิจารณาข้อจำกัดต่อไปนี้ก่อนเผยแพร่:
+    <ul>
+      <li>เอกสารต้นฉบับระบุระดับชั้น/รหัสตัวชี้วัดไม่ตรงกันในแต่ละหน้า เว็บนี้ยึดตาม "ม.1" ตามที่ยืนยันแล้ว</li>
+      <li>ใบงานเสริม (หัวข้อวิเคราะห์ 6 ข้อ) เป็นโจทย์เชิงตีความ คำตอบยึดหลัก "สิ่งที่นักเรียนใช้ศึกษาจริง" ควรพิจารณาเหตุผลประกอบเป็นหลัก</li>
+      <li>ใบงานที่ 13 (ดูภาพเติมชื่อ) ชื่อหลักฐานเป็น <span class="flag-pill">ข้อสันนิษฐาน</span> จากลักษณะภาพ ยังไม่ได้ยืนยันกับภาพจริง โปรดตรวจสอบก่อนใช้</li>
+    </ul>
+    <div style="margin-top:.7rem;">
+      <a href="m1-lakthan-print.html" style="display:inline-block; background:var(--navy-800); color:#fff; text-decoration:none; padding:.4rem 1rem; border-radius:6px; font-size:.85rem; font-weight:600; border:1px solid var(--gold-500);">🖨️ เปิดเวอร์ชันสำหรับพิมพ์</a>
+    </div>
+  </div>
+
+  <!-- คำถามชวนคิด -->
+  <section class="block" id="think">
+    <div class="blk-header">
+      <div class="blk-badge">น.1</div>
+      <div><h2>คำถามชวนคิด</h2><p>จากส่วนความรู้พื้นฐาน (หน้า 1)</p></div>
+    </div>
+    <div class="qa-card">
+      <p class="q">ถ้าไม่มีหลักฐานทางประวัติศาสตร์ เราจะรู้เรื่องราวในอดีตได้อย่างไร?</p>
+      <span class="a-label">แนวคำตอบ (คำถามปลายเปิด)</span>
+      <p class="a">หากไม่มีหลักฐานทางประวัติศาสตร์ เราจะไม่สามารถทราบเรื่องราว เหตุการณ์ บุคคล หรือวิถีชีวิตของผู้คนในอดีตได้อย่างถูกต้องแม่นยำ อาจต้องอาศัยเพียงการคาดเดาหรือเรื่องเล่าปากต่อปากซึ่งไม่น่าเชื่อถือและคลาดเคลื่อนได้ง่าย ทำให้การศึกษาประวัติศาสตร์ขาดความน่าเชื่อถือและไม่สามารถตรวจสอบข้อเท็จจริงได้</p>
+      <p class="note">ให้คะแนนตามเหตุผลที่นักเรียนอธิบายประกอบ ไม่มีคำตอบตายตัว</p>
+    </div>
+  </section>
+
+  <!-- กิจกรรมที่ 1 -->
+  <section class="block" id="act1">
+    <div class="blk-header">
+      <div class="blk-badge">1</div>
+      <div><h2>กิจกรรมที่ 1</h2><p>จัดประเภทหลักฐาน (หน้า 2)</p></div>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>รายการหลักฐาน</th><th class="center">หลักฐานชั้นต้น</th><th class="center">หลักฐานชั้นรอง</th></tr></thead>
+        <tbody>
+          <tr><td>1. จารึกบนแผ่นศิลา</td><td class="center"><span class="check on">✓</span></td><td class="center"><span class="check off"></span></td></tr>
+          <tr><td>2. หนังสือเรียนประวัติศาสตร์</td><td class="center"><span class="check off"></span></td><td class="center"><span class="check on">✓</span></td></tr>
+          <tr><td>3. โบราณสถานเมืองเก่า</td><td class="center"><span class="check on">✓</span></td><td class="center"><span class="check off"></span></td></tr>
+          <tr><td>4. งานวิจัยเรื่องประวัติศาสตร์ไทย</td><td class="center"><span class="check off"></span></td><td class="center"><span class="check on">✓</span></td></tr>
+          <tr><td>5. เอกสารราชการในอดีต</td><td class="center"><span class="check on">✓</span></td><td class="center"><span class="check off"></span></td></tr>
+          <tr><td>6. บทความวิเคราะห์เหตุการณ์ทางประวัติศาสตร์</td><td class="center"><span class="check off"></span></td><td class="center"><span class="check on">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="qa-card">
+      <p class="q">คำถามคิดวิเคราะห์: เพราะเหตุใดหลักฐานชั้นต้นจึงมักมีความสำคัญมากต่อการศึกษาประวัติศาสตร์?</p>
+      <span class="a-label">เฉลย</span>
+      <p class="a">เพราะเป็นหลักฐานที่เกิดขึ้นร่วมสมัยหรือใกล้เคียงกับเหตุการณ์ที่เกิดขึ้นจริง จึงมีความน่าเชื่อถือสูง สะท้อนข้อเท็จจริงตรงจากเหตุการณ์โดยไม่ผ่านการตีความหรือแต่งเติมจากคนรุ่นหลัง นักประวัติศาสตร์จึงมักใช้เป็นข้อมูลอ้างอิงหลักในการศึกษาและใช้ตรวจสอบความถูกต้องของหลักฐานชั้นรองต่อไปได้</p>
+    </div>
+  </section>
+
+  <!-- กิจกรรมที่ 2 -->
+  <section class="block" id="act2">
+    <div class="blk-header">
+      <div class="blk-badge">2</div>
+      <div><h2>กิจกรรมที่ 2</h2><p>ตอบคำถามจากเรื่องที่ศึกษา — ตำนาน และจารึก (หน้า 3)</p></div>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">1</span>ตำนานมีประโยชน์ต่อการศึกษาประวัติศาสตร์อย่างไร</p>
+      <span class="a-label">เฉลย</span>
+      <p class="a">ช่วยให้เข้าใจความเชื่อ ศาสนา บุคคลสำคัญ และเรื่องราวของชุมชนในอดีต สะท้อนมุมมองและวัฒนธรรมของผู้คนในยุคนั้น แม้จะไม่ใช่ข้อเท็จจริงทั้งหมด แต่ก็ช่วยเติมเต็มความเข้าใจด้านความเชื่อและวิถีชีวิตของคนในสมัยนั้น</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">2</span>เพราะเหตุใดตำนานจึงต้องตรวจสอบกับหลักฐานอื่น</p>
+      <span class="a-label">เฉลย</span>
+      <p class="a">เพราะตำนานเป็นเรื่องเล่าที่สืบต่อกันมาด้วยปากเปล่าเป็นเวลานานก่อนมีการจดบันทึก จึงอาจมีการแต่งเติมหรือคลาดเคลื่อนจากข้อเท็จจริงเดิม จำเป็นต้องตรวจสอบความถูกต้องกับหลักฐานประเภทอื่นประกอบเสมอ</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">3</span>จารึกมีจุดเด่นอย่างไรเมื่อใช้เป็นหลักฐานทางประวัติศาสตร์</p>
+      <span class="a-label">เฉลย</span>
+      <p class="a">จารึกเป็นหลักฐานชั้นต้นที่มีความน่าเชื่อถือสูง เพราะบันทึกขึ้นในช่วงเวลาใกล้เคียงหรือร่วมสมัยกับเหตุการณ์โดยตรง สามารถนำมาใช้ศึกษาการปกครอง เศรษฐกิจ ศาสนา และวัฒนธรรมในยุคนั้นได้อย่างแม่นยำ</p>
+    </div>
+  </section>
+
+  <!-- กิจกรรมที่ 3 -->
+  <section class="block" id="act3">
+    <div class="blk-header">
+      <div class="blk-badge">3</div>
+      <div><h2>กิจกรรมที่ 3</h2><p>วิเคราะห์ประโยชน์และข้อควรระวัง (หน้า 4)</p></div>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>ประเภทหลักฐาน</th><th>ใช้ศึกษาเรื่องใดได้ดี</th><th>ข้อควรระวัง</th></tr></thead>
+        <tbody>
+          <tr><td><strong>พงศาวดาร</strong></td><td>การเมือง การปกครอง ลำดับเหตุการณ์ พระราชกรณียกิจ</td><td>มักเน้นเรื่องของชนชั้นปกครองและราชสำนักมากกว่าชีวิตของประชาชนทั่วไป</td></tr>
+          <tr><td><strong>บันทึกของชาวต่างชาติ</strong></td><td>การค้า การเมือง ภูมิศาสตร์ วัฒนธรรม และวิถีชีวิตของผู้คน</td><td>ผู้บันทึกอาจมีอคติ หรือเข้าใจวัฒนธรรมไทยไม่ครบถ้วน</td></tr>
+          <tr><td><strong>จดหมายเหตุ</strong></td><td>เหตุการณ์สำคัญตามช่วงเวลา รายละเอียดของเหตุการณ์ และบริบททางสังคม</td><td>ต้องพิจารณาว่าใครเป็นผู้บันทึก และผู้บันทึกมีมุมมองอย่างไร</td></tr>
+          <tr><td><strong>เอกสารราชการ</strong></td><td>การบริหารราชการ การปกครอง นโยบาย รายงานราชการ และการจัดการบ้านเมือง</td><td>อาจสะท้อนมุมมองของหน่วยงานรัฐเป็นหลัก</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- กิจกรรมที่ 4 -->
+  <section class="block" id="act4">
+    <div class="blk-header">
+      <div class="blk-badge">4</div>
+      <div><h2>กิจกรรมที่ 4</h2><p>จำแนกหลักฐาน (หน้า 5)</p></div>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>รายการ</th><th class="center">ลายลักษณ์อักษร</th><th class="center">ไม่เป็นลายลักษณ์อักษร</th></tr></thead>
+        <tbody>
+          <tr><td>1. ศิลาจารึก</td><td class="center"><span class="check on">✓</span></td><td class="center"><span class="check off"></span></td></tr>
+          <tr><td>2. พงศาวดาร</td><td class="center"><span class="check on">✓</span></td><td class="center"><span class="check off"></span></td></tr>
+          <tr><td>3. เครื่องปั้นดินเผา</td><td class="center"><span class="check off"></span></td><td class="center"><span class="check on">✓</span></td></tr>
+          <tr><td>4. หนังสือใบลาน</td><td class="center"><span class="check on">✓</span></td><td class="center"><span class="check off"></span></td></tr>
+          <tr><td>5. โบราณสถาน</td><td class="center"><span class="check off"></span></td><td class="center"><span class="check on">✓</span></td></tr>
+          <tr><td>6. จดหมายเหตุ</td><td class="center"><span class="check on">✓</span></td><td class="center"><span class="check off"></span></td></tr>
+          <tr><td>7. เครื่องมือเครื่องใช้โบราณ</td><td class="center"><span class="check off"></span></td><td class="center"><span class="check on">✓</span></td></tr>
+          <tr><td>8. เอกสารราชการ</td><td class="center"><span class="check on">✓</span></td><td class="center"><span class="check off"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ใบงานสรุปท้าย -->
+  <section class="block" id="summary">
+    <div class="blk-header">
+      <div class="blk-badge">สรุป</div>
+      <div><h2>ใบงานสรุปท้ายชุดการเรียนรู้</h2><p>ตอนที่ 1–4 (หน้า 6)</p></div>
+    </div>
+
+    <div class="qa-card">
+      <p class="q">ตอนที่ 1 — เติมคำให้ถูกต้อง</p>
+      <span class="a-label">เฉลย</span>
+      <div class="a" style="border:none; padding-left:0;">
+        <p style="margin:.2rem 0;">1. หลักฐานที่เกิดขึ้นในช่วงเวลาเดียวกับเหตุการณ์ เรียกว่า <strong>หลักฐานชั้นต้น</strong></p>
+        <p style="margin:.2rem 0;">2. หลักฐานที่จัดทำขึ้นภายหลัง โดยอาศัยหลักฐานเดิมมาวิเคราะห์หรือเรียบเรียง เรียกว่า <strong>หลักฐานชั้นรอง</strong></p>
+        <p style="margin:.2rem 0;">3. หลักฐานที่มีการบันทึกเป็นตัวอักษร เรียกว่า <strong>หลักฐานที่เป็นลายลักษณ์อักษร</strong></p>
+        <p style="margin:.2rem 0;">4. หลักฐานที่ไม่ได้บันทึกเป็นตัวอักษร เช่น โบราณสถานและโบราณวัตถุ เรียกว่า <strong>หลักฐานที่ไม่เป็นลายลักษณ์อักษร</strong></p>
+      </div>
+    </div>
+
+    <p style="font-weight:600; color:var(--navy-900); margin:1.4rem 0 .6rem;">ตอนที่ 2 — จับคู่ประเภทหลักฐาน</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th class="center">ข้อ</th><th>หลักฐาน</th><th style="width:40%;">เฉลย</th></tr></thead>
+        <tbody>
+          <tr><td class="center">1</td><td>ตำนาน</td><td><span class="ans-pill">ข.</span> เรื่องเล่าที่สืบต่อกันมาและภายหลังมีการบันทึก</td></tr>
+          <tr><td class="center">2</td><td>จารึก</td><td><span class="ans-pill">จ.</span> การบันทึกข้อความลงบนวัสดุ เช่น ศิลา แผ่นทอง หรือใบลาน</td></tr>
+          <tr><td class="center">3</td><td>พงศาวดาร</td><td><span class="ans-pill">ง.</span> การบันทึกเรื่องราวเกี่ยวกับราชสำนักหรือเหตุการณ์บ้านเมือง</td></tr>
+          <tr><td class="center">4</td><td>บันทึกของชาวต่างชาติ</td><td><span class="ans-pill">ก.</span> บันทึกเหตุการณ์โดยชาวต่างชาติที่เดินทางเข้ามาในไทย</td></tr>
+          <tr><td class="center">5</td><td>จดหมายเหตุ</td><td><span class="ans-pill">ฉ.</span> บันทึกเหตุการณ์ที่ระบุรายละเอียดเกี่ยวกับช่วงเวลาและเหตุการณ์</td></tr>
+          <tr><td class="center">6</td><td>โบราณวัตถุ</td><td><span class="ans-pill">ค.</span> สิ่งของเครื่องใช้โบราณที่ใช้ศึกษาวิถีชีวิตในอดีต</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="qa-card">
+      <p class="q"><span class="qnum">1</span>ตอนที่ 3: หลักฐานชั้นต้นและหลักฐานชั้นรองแตกต่างกันอย่างไร</p>
+      <span class="a-label">เฉลย</span>
+      <p class="a">หลักฐานชั้นต้นเกิดขึ้นร่วมสมัยกับเหตุการณ์หรือเกิดจากผู้ที่เกี่ยวข้องกับเหตุการณ์โดยตรง จึงมีความน่าเชื่อถือและใกล้เคียงข้อเท็จจริงมากกว่า ส่วนหลักฐานชั้นรองเป็นหลักฐานที่จัดทำขึ้นภายหลัง โดยนำข้อมูลจากหลักฐานชั้นต้นมาศึกษา วิเคราะห์ อธิบาย หรือเรียบเรียงใหม่ ซึ่งช่วยอธิบายและสรุปความรู้ให้เข้าใจง่ายขึ้น แต่ต้องตรวจสอบแหล่งอ้างอิงและความน่าเชื่อถือของผู้เขียนประกอบด้วย</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">2</span>เพราะเหตุใดการศึกษาประวัติศาสตร์จึงไม่ควรใช้หลักฐานเพียงชิ้นเดียว</p>
+      <span class="a-label">เฉลย</span>
+      <p class="a">เพราะหลักฐานแต่ละชิ้นอาจมีข้อจำกัดหรือความคลาดเคลื่อน เช่น การแต่งเติม อคติของผู้บันทึก หรือความไม่สมบูรณ์ของข้อมูล การใช้หลักฐานหลายชิ้นประกอบกันจะช่วยให้ตรวจสอบไขว้ความถูกต้อง ลดความคลาดเคลื่อน และได้ข้อสรุปทางประวัติศาสตร์ที่น่าเชื่อถือมากขึ้น</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">3</span>หากต้องการศึกษา "วิถีชีวิตของคนไทยในอดีต" ควรใช้หลักฐานประเภทใดบ้าง เพราะเหตุใด</p>
+      <span class="a-label">เฉลย</span>
+      <p class="a">ควรใช้หลักฐานที่ไม่เป็นลายลักษณ์อักษร เช่น โบราณวัตถุ เครื่องมือเครื่องใช้ เครื่องแต่งกาย ร่วมกับหลักฐานที่เป็นลายลักษณ์อักษรบางประเภท เช่น บันทึกของชาวต่างชาติหรือจดหมายเหตุ เพราะหลักฐานเหล่านี้สะท้อนการดำรงชีวิต เทคโนโลยี ความเชื่อ และสภาพสังคมของผู้คนในอดีตได้โดยตรง ทำให้เห็นภาพวิถีชีวิตที่ชัดเจนและรอบด้านมากกว่าการใช้หลักฐานเพียงประเภทเดียว</p>
+    </div>
+
+    <div class="qa-card">
+      <p class="q">ตอนที่ 4 — สรุปความรู้ด้วยตนเอง</p>
+      <span class="a-label">แนวทางการประเมิน (คำถามปลายเปิด)</span>
+      <p class="a">ไม่มีเฉลยตายตัว นักเรียนเขียนสรุป 4–5 บรรทัดด้วยตนเอง ควรครอบคลุมประเด็นหลัก 3 เรื่อง คือ (1) ความแตกต่างของหลักฐานชั้นต้น–ชั้นรอง (2) ความแตกต่างของหลักฐานที่เป็น–ไม่เป็นลายลักษณ์อักษร และ (3) ความสำคัญของการตรวจสอบหลักฐานหลายชิ้นประกอบกันก่อนสรุปข้อเท็จจริงทางประวัติศาสตร์</p>
+    </div>
+  </section>
+
+  <!-- ใบงานเสริม -->
+  <section class="block" id="extra">
+    <div class="blk-header">
+      <div class="blk-badge">เสริม</div>
+      <div><h2>ใบงานเสริม</h2><p>หลักฐานที่เป็นลายลักษณ์อักษรและไม่เป็นลายลักษณ์อักษร (หน้า 7)</p></div>
+    </div>
+    <p style="font-size:.88rem; color:var(--muted); font-style:italic; margin-top:-.6rem;">โจทย์ชุดนี้เป็นสถานการณ์เชิงวิเคราะห์ คำตอบยึดหลัก "สิ่งที่นักเรียนใช้ศึกษาจริง" ไม่ใช่ประเภทของแหล่งข้อมูลโดยรวม ควรพิจารณาเหตุผลประกอบเป็นหลักมากกว่าคำตอบถูก-ผิดตายตัว</p>
+
+    <div class="qa-card">
+      <p class="q"><span class="qnum">1</span>นักเรียนดู "ภาพจิตรกรรมฝาผนัง" พร้อมอ่านป้ายคำอธิบายใต้ภาพเพื่อทำความเข้าใจเหตุการณ์ในอดีต</p>
+      <span class="a-label">ตอบ: หลักฐานที่ไม่เป็นลายลักษณ์อักษร</span>
+      <p class="a">เหตุผล: จิตรกรรมฝาผนังเป็นงานศิลปะ/ภาพวาด ไม่ใช่ตัวหนังสือที่บันทึกเนื้อหาโดยตรง แม้มีป้ายคำอธิบายประกอบ แต่หลักฐานหลักที่ศึกษาคือตัวภาพ</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">2</span>นักเรียนศึกษา "ศิลาจารึก" แต่ใช้เฉพาะข้อความที่ถูกแปลและพิมพ์ไว้ในหนังสือเรียน</p>
+      <span class="a-label">ตอบ: หลักฐานที่เป็นลายลักษณ์อักษร</span>
+      <p class="a">เหตุผล: เนื้อหาที่ศึกษาคือข้อความที่ถูกแปลและบันทึกเป็นตัวอักษรในหนังสือเรียน จึงยังคงเป็นหลักฐานประเภทลายลักษณ์อักษร แม้จะไม่ได้อ่านจากตัวจารึกต้นฉบับโดยตรงก็ตาม</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">3</span>นักเรียนวิเคราะห์ "พระพุทธรูปโบราณ" โดยอาศัยรูปแบบศิลปะ ไม่ได้อ่านคำบรรยายใด ๆ</p>
+      <span class="a-label">ตอบ: หลักฐานที่ไม่เป็นลายลักษณ์อักษร</span>
+      <p class="a">เหตุผล: ศึกษาจากรูปแบบและลักษณะทางศิลปะของโบราณวัตถุ ไม่ได้ใช้ข้อมูลจากตัวอักษรหรือข้อความใด ๆ ประกอบการวิเคราะห์</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">4</span>นักเรียนดู "สารคดีประวัติศาสตร์" ที่มีทั้งภาพโบราณสถานและคำบรรยายจากผู้เชี่ยวชาญ แล้วจดเฉพาะข้อมูลที่ผู้บรรยายพูด</p>
+      <span class="a-label">ตอบ: หลักฐานที่เป็นลายลักษณ์อักษร</span>
+      <p class="a">เหตุผล: นักเรียนเลือกบันทึกเฉพาะคำบรรยาย/เนื้อหาที่พูดอธิบาย ซึ่งเป็นข้อมูลในรูปแบบภาษา มิได้ใช้ภาพโบราณสถานเป็นข้อมูลหลัก</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">5</span>นักเรียนไปพิพิธภัณฑ์และศึกษา "เครื่องปั้นดินเผา" โดยอ่านป้ายคำอธิบายประกอบเป็นหลัก</p>
+      <span class="a-label">ตอบ: หลักฐานที่เป็นลายลักษณ์อักษร</span>
+      <p class="a">เหตุผล: แม้เครื่องปั้นดินเผาโดยตัวมันเองจะเป็นหลักฐานที่ไม่เป็นลายลักษณ์อักษร แต่ในกรณีนี้นักเรียนใช้ "ป้ายคำอธิบาย" ซึ่งเป็นข้อความที่บันทึกไว้เป็นแหล่งข้อมูลหลักในการศึกษา</p>
+    </div>
+    <div class="qa-card">
+      <p class="q"><span class="qnum">6</span>นักเรียนศึกษาประวัติศาสตร์จาก "จดหมายเหตุ" แต่สนใจเพียงภาพลายเส้นประกอบในเอกสาร ไม่ได้อ่านเนื้อหา</p>
+      <span class="a-label">ตอบ: หลักฐานที่ไม่เป็นลายลักษณ์อักษร</span>
+      <p class="a">เหตุผล: แม้จดหมายเหตุโดยทั่วไปเป็นหลักฐานลายลักษณ์อักษร แต่กรณีนี้นักเรียนสนใจเฉพาะภาพลายเส้นประกอบซึ่งเป็นภาพวาด ไม่ได้อ่านตัวอักษรหรือเนื้อหาข้อความ</p>
+    </div>
+  </section>
+
+  <!-- ใบงานที่ 13 -->
+  <section class="block" id="ws13">
+    <div class="blk-header">
+      <div class="blk-badge">13</div>
+      <div><h2>ใบงานที่ 13</h2><p>หลักฐานทางประวัติศาสตร์ — ดูภาพแล้วเติมคำตอบ (หน้า 8)</p></div>
+    </div>
+
+    <div class="notice" style="margin-bottom:1.2rem;">
+      <strong>ข้อจำกัด:</strong> เครื่องมือแสดงภาพ PDF ละเอียดในระบบใช้งานไม่ได้ชั่วคราว ชื่อหลักฐานด้านล่างจึงเป็น <span class="flag-pill">ข้อสันนิษฐาน</span> จากลักษณะภาพที่เห็นเบื้องต้นเท่านั้น ไม่ใช่การยืนยัน กรุณาเทียบกับภาพจริงในใบงานก่อนใช้ โดยเฉพาะแถวที่ทำเครื่องหมาย 🔺
+    </div>
+
+    <p style="font-weight:600; color:var(--navy-900); margin-bottom:.6rem;">คอลัมน์ A: หลักฐานที่เป็นลายลักษณ์อักษร</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th style="width:10%;">ภาพที่</th><th>ชื่อ (ข้อสันนิษฐาน — โปรดตรวจสอบ)</th><th style="width:22%;">ประเภท</th></tr></thead>
+        <tbody>
+          <tr><td>A1</td><td>แผ่นจารึกอักษรคูนิฟอร์มบนดินเหนียว (ตัวอย่างหลักฐานลายลักษณ์อักษรยุคโบราณ)</td><td>จารึก</td></tr>
+          <tr><td>A2 🔺</td><td>ภาพสลักธรรมจักรและกวางหมอบ — ลักษณะภาพทั่วไปเป็นประติมากรรมไม่มีตัวอักษร มักจัดเป็นหลักฐานไม่เป็นลายลักษณ์อักษร โปรดตรวจสอบว่าภาพจริงมีข้อความจารึกประกอบหรือไม่</td><td>จารึก (โปรดตรวจสอบ)</td></tr>
+          <tr><td>A3</td><td>แผ่นศิลาจารึก จัดแสดงในพิพิธภัณฑ์</td><td>จารึก / ศิลาจารึก</td></tr>
+          <tr><td>A4</td><td>เอกสาร/ใบประกาศราชการ มีตราครุฑและลายมือชื่อกำกับ</td><td>เอกสารราชการ</td></tr>
+          <tr><td>A5</td><td>หนังสือ/สารานุกรมประวัติศาสตร์ มีชื่อเรื่องและภาพประกอบปก</td><td>เอกสาร / หนังสือชั้นรอง</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-weight:600; color:var(--navy-900); margin:1.4rem 0 .6rem;">คอลัมน์ B: หลักฐานที่ไม่เป็นลายลักษณ์อักษร</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th style="width:10%;">ภาพที่</th><th>ชื่อ (ข้อสันนิษฐาน — โปรดตรวจสอบ)</th><th style="width:22%;">ประเภท</th></tr></thead>
+        <tbody>
+          <tr><td>B1</td><td>พระพุทธรูปทองคำ/สำริด ปางยืน</td><td>โบราณวัตถุ</td></tr>
+          <tr><td>B2</td><td>ภาชนะดินเผาหรือสำริดขาสามขา</td><td>โบราณวัตถุ</td></tr>
+          <tr><td>B3</td><td>เจดีย์/ปราสาทประดับไฟยามค่ำคืน</td><td>โบราณสถาน</td></tr>
+          <tr><td>B4</td><td>หลักศิลา/เสาหินตั้ง จัดแสดงในพิพิธภัณฑ์</td><td>โบราณวัตถุ</td></tr>
+          <tr><td>B5</td><td>พระพุทธรูปประดิษฐานภายในถ้ำ</td><td>โบราณสถาน</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.82rem; color:var(--muted); text-align:center; font-style:italic;">แนะนำให้เปิดใบงานที่ 13 เทียบกับตารางนี้ทีละภาพ แล้วแก้เฉพาะจุดที่ไม่ตรง</p>
+  </section>
+
+</main>
+
+<button id="backToTop" title="กลับขึ้นด้านบน">↑</button>
+
+<footer>
+  <p style="margin:0;">จัดทำเพื่อใช้ประกอบการเรียนการสอนวิชาประวัติศาสตร์ ชั้นมัธยมศึกษาปีที่ 1</p>
+  <p style="margin:.3rem 0 0;" class="gold">หน่วย "วิธีการทางประวัติศาสตร์" — ประเภทและลักษณะของหลักฐานทางประวัติศาสตร์ไทย</p>
+  <p style="margin:.5rem 0 0;"><a href="index.html">ดูเฉลย ม.2 พัฒนาการอาณาจักรอยุธยา →</a></p>
+</footer>
+
+<script>
+  const links = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section.block');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.getAttribute('id');
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  sections.forEach(sec => observer.observe(sec));
+
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => backBtn.classList.toggle('show', window.scrollY > 500));
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+</body>
+</html>
